@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <style>
+    /* Reset and full-screen setup */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    html, body {
+      height: 100%;
+    }
+
+    /* Theme variables */
+    .light-mode {
+      --header-footer-bg: #4CAF50;
+      --sidebar-bg: #f2f2f2;
+      --main-bg: #ffffff;
+      --text-color: #333;
+      --link-color: #0000ee;
+    }
+
+    .dark-mode {
+      --header-footer-bg: #222;
+      --sidebar-bg: #2c2c2c;
+      --main-bg: #1e1e1e;
+      --text-color: #f2f2f2;
+      --link-color: #66aaff;
+    }
+
+    body {
+      background: var(--main-bg);
+      color: var(--text-color);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Header */
+    .header {
+      background: var(--header-footer-bg);
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid black;
+      flex-shrink: 0;
+    }
+
+    .header button {
+      background: transparent;
+      border: 1px solid white;
+      color: white;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    /* Main container: sidebar + content */
+    .container {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--sidebar-bg);
+      width: 200px;
+      padding: 20px;
+      border-right: 1px solid black;
+      transition: background 0.3s;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar ul li {
+      margin-bottom: 10px;
+    }
+
+    .sidebar ul li a {
+      color: var(--link-color);
+      text-decoration: none;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      background: var(--main-bg);
+      padding: 20px;
+      overflow-y: auto;
+      transition: background 0.3s;
+    }
+
+    .main-content h2 {
+      margin-bottom: 10px;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--header-footer-bg);
+      color: white;
+      text-align: center;
+      padding: 10px;
+      border-top: 1px solid black;
+      flex-shrink: 0;
+    }
+
+    /* Responsive for small screens */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid black;
+      }
+    }
+  </style>
+</head>
+<body class="light-mode">
+
+  <div class="header">
+    <h2>Admin Dashboard</h2>
+    <button id="themeToggle">Dark Mode</button>
+  </div>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Users</a></li>
+        <li><a href="#">Settings</a></li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <h2><b>Welcome, Admin!</b></h2>
+      
+      <p>This is the main content area. Add charts, tables, or reports here.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    &copy; 2025 Admin Panel
+  </div>
+
+  <script>
+    const btn = document.getElementById('themeToggle');
+    const body = document.body;
+
+    btn.addEventListener('click', () => {
+      body.classList.toggle('dark-mode');
+      body.classList.toggle('light-mode');
+
+      btn.textContent = body.classList.contains('dark-mode')
+        ? 'Light Mode'
+        : 'Dark Mode';
+    });
+  </script>
+</body>
+</html>
